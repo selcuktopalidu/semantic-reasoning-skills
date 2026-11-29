@@ -1,0 +1,221 @@
+{
+  "srg": "1.0",
+  "title": "Audit of Vault level",
+  "domain": "game-workflow",
+  "nodes": [
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "Does Vault level satisfy the audited properties?"
+    },
+    {
+      "id": "A1",
+      "type": "assumption",
+      "text": "The model faithfully encodes the rules or workflow as written",
+      "status": "assumed"
+    },
+    {
+      "id": "G1",
+      "type": "gap",
+      "text": "Fidelity of the model to the implemented game or system is untested"
+    },
+    {
+      "id": "R1",
+      "type": "rule",
+      "text": "Every situation that is not a legitimate end must allow at least one action (no deadlock)",
+      "role": "property"
+    },
+    {
+      "id": "R2",
+      "type": "rule",
+      "text": "From every reachable situation the goal must remain reachable unless the situation is a legitimate end (no soft-lock)",
+      "role": "property"
+    },
+    {
+      "id": "E1",
+      "type": "evidence",
+      "role": "trace",
+      "text": "Trace: start —enter→ hall —pick_key→ hall —open_armory→ armory",
+      "confidence": 1.0
+    },
+    {
+      "id": "I1",
+      "type": "inference",
+      "text": "check: soft-lock",
+      "method": "deduction.model_checking",
+      "why": "Breadth-first search explored all 9 reachable configurations, so a violation found is a concrete shortest counterexample and an absence is a proof for the model"
+    },
+    {
+      "id": "F1",
+      "type": "claim",
+      "role": "finding",
+      "text": "Point of no return: open_armory [critical]"
+    },
+    {
+      "id": "T1",
+      "type": "action",
+      "text": "Keep the goal reachable after this move: add an alternative route or resource, make the move reversible, or forbid it while it would strand the player."
+    },
+    {
+      "id": "E2",
+      "type": "evidence",
+      "role": "trace",
+      "text": "Trace: start —enter→ hall —pick_key→ hall —open_vault→ vault —leave_vault→ hall",
+      "confidence": 1.0
+    },
+    {
+      "id": "I2",
+      "type": "inference",
+      "text": "check: soft-lock",
+      "method": "deduction.model_checking",
+      "why": "Breadth-first search explored all 9 reachable configurations, so a violation found is a concrete shortest counterexample and an absence is a proof for the model"
+    },
+    {
+      "id": "F2",
+      "type": "claim",
+      "role": "finding",
+      "text": "Point of no return: leave_vault [critical]"
+    },
+    {
+      "id": "T2",
+      "type": "action",
+      "text": "Keep the goal reachable after this move: add an alternative route or resource, make the move reversible, or forbid it while it would strand the player."
+    },
+    {
+      "id": "E3",
+      "type": "evidence",
+      "role": "trace",
+      "text": "Trace: start —enter→ hall —pick_key→ hall —open_armory→ armory —leave_armory→ hall",
+      "confidence": 1.0
+    },
+    {
+      "id": "I3",
+      "type": "inference",
+      "text": "check: deadlock",
+      "method": "deduction.model_checking",
+      "why": "Breadth-first search explored all 9 reachable configurations, so a violation found is a concrete shortest counterexample and an absence is a proof for the model"
+    },
+    {
+      "id": "F3",
+      "type": "claim",
+      "role": "finding",
+      "text": "Deadlock in state hall [major]"
+    },
+    {
+      "id": "T3",
+      "type": "action",
+      "text": "Give this situation an exit, or declare it a legitimate end state if that is intended."
+    },
+    {
+      "id": "C1",
+      "type": "conclusion",
+      "text": "Vault level violates the audited properties: 3 finding(s), 2 critical"
+    }
+  ],
+  "edges": [
+    {
+      "from": "G1",
+      "to": "A1",
+      "type": "relates",
+      "label": "threatens"
+    },
+    {
+      "from": "A1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "R2",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "E1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "I1",
+      "to": "F1",
+      "type": "concludes"
+    },
+    {
+      "from": "F1",
+      "to": "C1",
+      "type": "supports"
+    },
+    {
+      "from": "T1",
+      "to": "F1",
+      "type": "relates",
+      "label": "fixes"
+    },
+    {
+      "from": "A1",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "R2",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "E2",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "I2",
+      "to": "F2",
+      "type": "concludes"
+    },
+    {
+      "from": "F2",
+      "to": "C1",
+      "type": "supports"
+    },
+    {
+      "from": "T2",
+      "to": "F2",
+      "type": "relates",
+      "label": "fixes"
+    },
+    {
+      "from": "A1",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "R1",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "E3",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "I3",
+      "to": "F3",
+      "type": "concludes"
+    },
+    {
+      "from": "F3",
+      "to": "C1",
+      "type": "supports"
+    },
+    {
+      "from": "T3",
+      "to": "F3",
+      "type": "relates",
+      "label": "fixes"
+    },
+    {
+      "from": "C1",
+      "to": "Q1",
+      "type": "answers"
+    }
+  ]
+}

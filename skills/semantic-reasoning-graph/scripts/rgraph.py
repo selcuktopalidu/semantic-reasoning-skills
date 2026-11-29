@@ -700,12 +700,21 @@ class SRG:
         return out
 
     # -- explainability (XAI) -------------------------------------------------------
-    def players(self):
-        """Premises whose values can be varied: propositional leaves, except hypotheses whose
-        value is derived from evidence by Bayes (their evidence nodes are the players)."""
+    def players(self, include_background=False):
+        """Premises whose values are varied by the explanations: propositional leaves, except
+        hypotheses whose value is derived from evidence by Bayes (their evidence nodes are varied
+        instead) and, unless include_background is set, rules and definitions held as certain
+        background knowledge (no truth or confidence below 1). Uncertain rules are varied."""
         bayes_targets = {e["to"] for e in self.valid_edges() if e["type"] in EVIDENCE_EDGES
                          and (is_num(e.get("lr")) or is_num(e.get("likelihood")))}
-        return [n for n in self.leaves() if n not in bayes_targets]
+        out = []
+        for n in self.leaves():
+            if n in bayes_targets:
+                continue
+            if not include_background and self.ntype(n) in ("rule", "definition") and self.base_value(n) >= 1.0:
+                continue
+            out.append(n)
+        return out
 
     def actual_values(self, players):
         ev = self.evaluate()
@@ -937,6 +946,17 @@ class SRG:
                                                 "behind it is unanswered — answer it with a counter-argument "
                                                 "('attacks'), mark it status 'rejected' with a reason, or concede "
                                                 "and weaken the conclusion" % (nid, labels[nid]))
+        # warnings the author has addressed explicitly: "acknowledged": [{"code": ..., "note": ...}]
+        ack = {}
+        for a in self.data.get("acknowledged") or []:
+            if isinstance(a, str):
+                ack[a] = ""
+            elif isinstance(a, dict) and a.get("code"):
+                ack[str(a["code"])] = str(a.get("note", ""))
+        for i in self.issues:
+            if i.level == "warning" and i.code in ack:
+                i.level = "info"
+                i.message += " (acknowledged%s)" % ((": " + ack[i.code]) if ack[i.code] else "")
         return ev
 
     def _causal_checks(self):
@@ -1510,7 +1530,7 @@ def xai_sections(g, targets, tnorm="min", tconorm="max", threshold=0.5):
         if rows:
             attr_lines.append("- %s (%.2f, against %.2f with no premise established; Shapley values%s):" % (
                 t, a["v_all"], a["v_none"], "" if a["exact"] else ", sampled"))
-            for r in rows[:6]:
+            for r in rows[:10]:
                 attr_lines.append("  - %s %+.2f — %s" % (r["premise"], r["contribution"], g.nodes[r["premise"]].get("text")))
         contrast_lines.extend("- " + s for s in g.contrast(t, tnorm, tconorm))
         cf = g.counterfactuals(t, threshold, tnorm, tconorm)
@@ -1519,6 +1539,9 @@ def xai_sections(g, targets, tnorm="min", tconorm="max", threshold=0.5):
             cf_lines.append("- %s would %s if %s %s %s %.2f (now %.2f; a change of %.2f)." % (
                 t, "no longer be accepted" if cf["accepted"] else "become accepted", r["premise"],
                 verb, r["direction"], r["flip_at"], r["actual"], r["change"]))
+        if not cf["premises"]:
+            cf_lines.append("- No single premise, changed on its own, would %s %s: it rests on independent lines "
+                            "of support or on background rules only." % ("overturn" if cf["accepted"] else "establish", t))
         for h in g.order:
             if g.ntype(h) == "hypothesis":
                 p = g.prior_threshold(h, threshold)

@@ -13,6 +13,10 @@
     "answer": {"type": "string"},
     "language": {"type": "string"},
     "notes": {"type": "string"},
+    "acknowledged": {"type": "array", "description": "checker warnings the author has addressed in the text",
+                     "items": {"oneOf": [{"type": "string"},
+                                         {"type": "object", "required": ["code"],
+                                          "properties": {"code": {"type": "string"}, "note": {"type": "string"}}}]}},
     "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
     "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
     "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}

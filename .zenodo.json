@@ -1,0 +1,15 @@
+{
+  "title": "Semantic Reasoning Skills: explicit, checkable and explainable reasoning skills for language-model assistants",
+  "description": "Open-source Agent Skills for rigorous, explainable reasoning by language-model assistants in general, legal, medical, financial, Islamic finance, mathematical, game and workflow, code audit and open-source intelligence tasks, with a semantic reasoning graph format, dependency-free tools to check, evaluate, explain and render graphs, an explicit-state model checker for games and workflows, worked examples and a technical paper for each skill.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Topal, Selçuk",
+      "affiliation": "Department of Mathematics, İzmir Demokrasi University",
+      "orcid": "0000-0001-7074-2569"
+    }
+  ],
+  "keywords": ["agent skills", "explainable AI", "argumentation", "fuzzy logic", "causal inference", "semantic graphs", "large language models", "legal reasoning", "clinical reasoning", "Islamic finance", "model checking", "OSINT"]
+}

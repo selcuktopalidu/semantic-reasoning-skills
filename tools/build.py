@@ -41,8 +41,8 @@ DIST = ROOT / "dist"
 REPO_URL = "https://github.com/selcuktopalidu/semantic-reasoning-skills"
 AUTHOR = "Prof. Dr. Selçuk Topal"
 
-sys.path.insert(0, str(SHARED / "scripts"))
-sys.path.insert(0, str(SKILLS / "game-logic-workflow-audit" / "scripts"))
+sys.path.insert(0, str(SHARED / "scripts"))          # the source of truth for rgraph.py
+sys.path.append(str(SKILLS / "game-logic-workflow-audit" / "scripts"))  # model_audit.py (after shared/)
 import rgraph  # noqa: E402
 import model_audit  # noqa: E402
 
@@ -195,9 +195,10 @@ class Build:
         for page in sorted(EXAMPLES.glob("*.md")):
             text = page.read_text(encoding="utf-8")
             self.put(page, self.fill_generated(text, graphs, page))
-        readme = ROOT / "README.md"
-        if readme.exists():
-            self.put(readme, self.fill_generated(readme.read_text(encoding="utf-8"), graphs, readme))
+        pages = [ROOT / "README.md"] + sorted(SKILLS.glob("*/paper.md"))
+        for page in pages:
+            if page.exists():
+                self.put(page, self.fill_generated(page.read_text(encoding="utf-8"), graphs, page))
         return graphs
 
     def fill_generated(self, text, graphs, page):
@@ -314,9 +315,9 @@ class Build:
             plugins.append({"name": n, "description": desc, "source": "./", "strict": False, "skills": ["./skills/%s" % n]})
         market = {
             "name": "semantic-reasoning-skills",
-            "owner": {"name": AUTHOR, "url": "https://www.linkedin.com/in/selcuktopal80"},
+            "owner": {"name": AUTHOR},
             "metadata": {"description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-                         "version": "1.0.0", "homepage": REPO_URL},
+                         "version": "1.0.0"},
             "plugins": plugins,
         }
         self.put(ROOT / ".claude-plugin" / "marketplace.json", json.dumps(market, ensure_ascii=False, indent=2) + "\n")

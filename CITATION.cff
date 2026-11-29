@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these skills or the semantic reasoning graph format, please cite the framework paper below."
+title: "Semantic Reasoning Skills"
+abstract: "Open-source Agent Skills for rigorous, explainable reasoning by language-model assistants in general, legal, medical, financial, Islamic finance, mathematical, game and workflow, code audit and open-source intelligence tasks. Each skill makes the assistant build a typed semantic reasoning graph combining formal logic, fuzzy degrees, causal structure and Bayesian evidence, and explain how and why it reached its conclusion, with dependency-free tools to check, evaluate, explain and render the graph."
+type: software
+authors:
+  - family-names: Topal
+    given-names: Selçuk
+    affiliation: "Department of Mathematics, İzmir Demokrasi University"
+    orcid: "https://orcid.org/0000-0001-7074-2569"
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/selcuktopalidu/semantic-reasoning-skills"
+url: "https://github.com/selcuktopalidu/semantic-reasoning-skills"
+keywords:
+  - agent skills
+  - explainable AI
+  - argumentation
+  - fuzzy logic
+  - causal inference
+  - semantic graphs
+  - large language models
+  - legal reasoning
+  - clinical reasoning
+  - Islamic finance
+  - model checking
+preferred-citation:
+  type: report
+  title: "Semantic Reasoning Graphs: Explicit, Checkable and Explainable Reasoning Skills for Language-Model Assistants"
+  authors:
+    - family-names: Topal
+      given-names: Selçuk
+      affiliation: "Department of Mathematics, İzmir Demokrasi University"
+      orcid: "https://orcid.org/0000-0001-7074-2569"
+  institution:
+    name: "İzmir Demokrasi University"
+  number: "SRS-2026-01"
+  year: 2026
+  url: "https://github.com/selcuktopalidu/semantic-reasoning-skills/blob/main/skills/semantic-reasoning-graph/paper.md"

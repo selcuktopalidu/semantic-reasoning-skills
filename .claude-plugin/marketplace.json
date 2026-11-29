@@ -1,13 +1,11 @@
 {
   "name": "semantic-reasoning-skills",
   "owner": {
-    "name": "Prof. Dr. Selçuk Topal",
-    "url": "https://www.linkedin.com/in/selcuktopal80"
+    "name": "Prof. Dr. Selçuk Topal"
   },
   "metadata": {
     "description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-    "version": "1.0.0",
-    "homepage": "https://github.com/selcuktopalidu/semantic-reasoning-skills"
+    "version": "1.0.0"
   },
   "plugins": [
     {
