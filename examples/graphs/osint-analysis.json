@@ -1,0 +1,224 @@
+{
+  "srg": "1.0",
+  "title": "Does the viral photo show flooding in City X this week?",
+  "domain": "osint",
+  "question": "A photo shared widely yesterday claims to show flooding in City X this week. Is the claim true?",
+  "nodes": [
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "Does the photo show flooding in City X this week?",
+      "role": "requirement"
+    },
+    {
+      "id": "S1",
+      "type": "source",
+      "text": "Viral post by account A, shared about 40,000 times",
+      "tags": [
+        "F3"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "source",
+      "text": "News article on floods in Country Y containing the same photo",
+      "tags": [
+        "B2"
+      ]
+    },
+    {
+      "id": "E1",
+      "type": "evidence",
+      "text": "Reverse image search finds the identical photo in the Country Y article, archived in 2019",
+      "confidence": 0.95,
+      "role": "item"
+    },
+    {
+      "id": "E2",
+      "type": "evidence",
+      "text": "Street signs in the photo are in a language not used in City X",
+      "confidence": 0.8,
+      "role": "geolocation"
+    },
+    {
+      "id": "E3",
+      "type": "evidence",
+      "text": "City X's weather service recorded no heavy rain this week",
+      "confidence": 0.85,
+      "role": "chronolocation"
+    },
+    {
+      "id": "E4",
+      "type": "evidence",
+      "text": "Reposts by outlets B and C repeat the City X claim, all citing the viral post",
+      "role": "item"
+    },
+    {
+      "id": "H1",
+      "type": "hypothesis",
+      "text": "The photo shows City X this week",
+      "prior": 0.4,
+      "group": "ach"
+    },
+    {
+      "id": "H2",
+      "type": "hypothesis",
+      "text": "The photo is older and from elsewhere, recirculated with a false caption",
+      "prior": 0.4,
+      "group": "ach"
+    },
+    {
+      "id": "H3",
+      "type": "hypothesis",
+      "text": "The photo was recently manipulated or generated",
+      "prior": 0.2,
+      "group": "ach"
+    },
+    {
+      "id": "R1",
+      "type": "rule",
+      "text": "ICD 203: a probability of 95–99 % is expressed as 'almost certain'"
+    },
+    {
+      "id": "I1",
+      "type": "inference",
+      "text": "weigh the competing hypotheses",
+      "method": "ampliative.bayesian",
+      "strength": 0.9,
+      "why": "ACH: H2 has the least inconsistent evidence, and the diagnostic items (the archived 2019 copy, the signage, the weather record) all count against H1; the posterior of 0.97 is 'almost certain' on the ICD 203 scale (R1)"
+    },
+    {
+      "id": "C1",
+      "type": "conclusion",
+      "text": "The claim is false: the photo is almost certainly an older image from Country Y, recirculated with a false caption",
+      "role": "judgment"
+    },
+    {
+      "id": "G1",
+      "type": "gap",
+      "text": "The original photographer and the exact location in Country Y are not yet identified"
+    },
+    {
+      "id": "T1",
+      "type": "action",
+      "text": "Reply with the 2019 article and its archive link; ask platforms to add context"
+    }
+  ],
+  "edges": [
+    {
+      "from": "E1",
+      "to": "S2",
+      "type": "derived_from"
+    },
+    {
+      "from": "E4",
+      "to": "S1",
+      "type": "derived_from"
+    },
+    {
+      "from": "E1",
+      "to": "H1",
+      "type": "evidence_against",
+      "likelihood": 0.02
+    },
+    {
+      "from": "E1",
+      "to": "H2",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "E1",
+      "to": "H3",
+      "type": "evidence_against",
+      "likelihood": 0.05
+    },
+    {
+      "from": "E2",
+      "to": "H1",
+      "type": "evidence_against",
+      "likelihood": 0.1
+    },
+    {
+      "from": "E2",
+      "to": "H2",
+      "type": "evidence_for",
+      "likelihood": 0.8
+    },
+    {
+      "from": "E2",
+      "to": "H3",
+      "type": "evidence_for",
+      "likelihood": 0.6
+    },
+    {
+      "from": "E3",
+      "to": "H1",
+      "type": "evidence_against",
+      "likelihood": 0.1
+    },
+    {
+      "from": "E3",
+      "to": "H2",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "E3",
+      "to": "H3",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "E4",
+      "to": "H1",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "E4",
+      "to": "H2",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "E4",
+      "to": "H3",
+      "type": "evidence_for",
+      "likelihood": 0.9
+    },
+    {
+      "from": "H2",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "I1",
+      "to": "C1",
+      "type": "concludes"
+    },
+    {
+      "from": "G1",
+      "to": "C1",
+      "type": "relates",
+      "label": "still open"
+    },
+    {
+      "from": "T1",
+      "to": "C1",
+      "type": "relates",
+      "label": "next step"
+    },
+    {
+      "from": "R1",
+      "to": "C1",
+      "type": "relates",
+      "label": "verbal scale"
+    },
+    {
+      "from": "C1",
+      "to": "Q1",
+      "type": "answers"
+    }
+  ]
+}

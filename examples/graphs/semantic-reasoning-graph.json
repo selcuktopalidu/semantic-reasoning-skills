@@ -1,0 +1,51 @@
+{
+  "srg": "1.0",
+  "title": "Should the city ban ice cream to cut drownings?",
+  "domain": "general",
+  "question": "Ice cream sales and drownings rise and fall together over the year. Should the city ban ice cream to reduce drownings?",
+  "nodes": [
+    {"id": "Q1", "type": "question", "text": "Should the city ban ice cream to reduce drownings?"},
+    {"id": "E1", "type": "evidence", "text": "Monthly ice cream sales and drownings are strongly correlated", "confidence": 0.95, "source": "S1"},
+    {"id": "F1", "type": "fact", "text": "Both series peak in the hottest months", "confidence": 0.95, "source": "S1"},
+    {"id": "R1", "type": "rule", "text": "Hot weather raises both ice cream consumption and time spent swimming; more swimming means more drownings", "confidence": 0.9, "role": "mechanism"},
+    {"id": "I0", "type": "inference", "text": "infer causation from co-movement", "method": "ampliative.induction", "strength": 0.4, "why": "the case for the ban rests on the correlation alone"},
+    {"id": "K0", "type": "claim", "text": "Eating ice cream causes drownings"},
+    {"id": "X1", "type": "objection", "text": "A correlation alone does not show causation when a common cause is available (cum hoc ergo propter hoc)", "truth": 0.9, "role": "fallacy"},
+    {"id": "I1", "type": "inference", "text": "explain the correlation", "method": "ampliative.abduction", "strength": 0.85, "why": "a common cause accounts for the correlation and for the seasonal timing and rests on a known mechanism, whereas no mechanism links ice cream to drowning"},
+    {"id": "K1", "type": "claim", "text": "The correlation is produced by a common cause, hot weather"},
+    {"id": "R2", "type": "rule", "text": "An intervention on X changes Y only through directed causal paths from X to Y", "formal": "no directed path X → Y ⇒ P(y | do(x)) = P(y)", "source": "S2"},
+    {"id": "I2", "type": "inference", "text": "evaluate the ban as an intervention", "method": "causal.intervention", "strength": 0.9, "why": "a ban is an intervention on ice cream consumption, and under the common-cause structure no directed path runs from ice cream to drowning"},
+    {"id": "C1", "type": "conclusion", "text": "No: a ban on ice cream would not reduce drownings"},
+    {"id": "T1", "type": "action", "text": "Act on the causal path instead: lifeguards, water-safety campaigns and warnings on hot days"},
+    {"id": "V1", "type": "entity", "text": "Hot weather", "role": "variable"},
+    {"id": "V2", "type": "entity", "text": "Ice cream consumption", "role": "variable"},
+    {"id": "V3", "type": "entity", "text": "Swimming exposure", "role": "variable"},
+    {"id": "V4", "type": "entity", "text": "Drownings", "role": "variable"}
+  ],
+  "edges": [
+    {"from": "E1", "to": "I0", "type": "premise"},
+    {"from": "I0", "to": "K0", "type": "concludes"},
+    {"from": "X1", "to": "I0", "type": "undercuts"},
+    {"from": "E1", "to": "I1", "type": "premise"},
+    {"from": "F1", "to": "I1", "type": "premise"},
+    {"from": "R1", "to": "I1", "type": "premise"},
+    {"from": "I1", "to": "K1", "type": "concludes"},
+    {"from": "K1", "to": "K0", "type": "attacks"},
+    {"from": "K1", "to": "I2", "type": "premise"},
+    {"from": "R2", "to": "I2", "type": "premise"},
+    {"from": "I2", "to": "C1", "type": "concludes"},
+    {"from": "K0", "to": "C1", "type": "attacks"},
+    {"from": "T1", "to": "C1", "type": "relates", "label": "instead"},
+    {"from": "C1", "to": "Q1", "type": "answers"},
+    {"from": "V1", "to": "V2", "type": "causes"},
+    {"from": "V1", "to": "V3", "type": "causes"},
+    {"from": "V3", "to": "V4", "type": "causes"},
+    {"from": "V2", "to": "V4", "type": "correlates"},
+    {"from": "K1", "to": "V1", "type": "relates", "label": "names the common cause"}
+  ],
+  "sources": [
+    {"id": "S1", "title": "Monthly city records of ice cream sales and drownings (hypothetical figures for this example)"},
+    {"id": "S2", "title": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.). Cambridge University Press."}
+  ],
+  "acknowledged": [{"code": "confounder", "note": "the common cause is what the analysis is about; step I1 explains the correlation by it"}]
+}

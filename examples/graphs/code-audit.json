@@ -1,0 +1,46 @@
+{
+  "srg": "1.0",
+  "title": "Injection check of find_user",
+  "domain": "code",
+  "question": "Is the find_user handler in app/users.py safe against injection?",
+  "nodes": [
+    {"id": "Q1", "type": "question", "text": "Is find_user safe against injection?"},
+    {"id": "N1", "type": "entity", "text": "find_user, GET /users", "role": "entry_point"},
+    {"id": "E1", "type": "evidence", "text": "app/users.py:12 reads name from the query string", "quote": "name = request.args.get(\"name\", \"\")", "role": "source"},
+    {"id": "E2", "type": "evidence", "text": "app/users.py:13 builds the SQL text with an f-string containing name", "quote": "query = f\"SELECT id, email FROM users WHERE name = '{name}'\"", "role": "location"},
+    {"id": "E3", "type": "evidence", "text": "app/users.py:14 executes the string as SQL", "quote": "rows = db.execute(query).fetchall()", "role": "sink"},
+    {"id": "E4", "type": "evidence", "text": "Nothing between lines 12 and 14 validates, escapes or parameterises name", "confidence": 0.95},
+    {"id": "R1", "type": "rule", "text": "Untrusted input placed into the text of an SQL statement lets the caller change its structure (CWE-89)", "source": "S1"},
+    {"id": "I1", "type": "inference", "text": "trace the data flow", "method": "deduction.subsumption", "why": "every statement on the path copies or interpolates the value and none neutralises it, so the request value reaches the sink unchanged"},
+    {"id": "K1", "type": "claim", "text": "Untrusted input flows unchanged from line 12 into the SQL executed at line 14", "role": "taint_path"},
+    {"id": "I2", "type": "inference", "text": "apply the rule", "method": "deduction.modus_ponens", "why": "the path in K1 meets the condition of R1 exactly"},
+    {"id": "E5", "type": "evidence", "text": "A unit test with name = x' OR '1'='1 returns every user instead of none", "role": "test"},
+    {"id": "C1", "type": "conclusion", "text": "find_user is vulnerable to SQL injection (CWE-89); confirmed by test"},
+    {"id": "X1", "type": "objection", "text": "The database driver may escape the value automatically", "truth": 0.3, "role": "mitigation"},
+    {"id": "E6", "type": "evidence", "text": "The driver escapes only bound parameters, execute(sql, params); here one pre-built string is passed", "confidence": 0.95},
+    {"id": "G1", "type": "gap", "text": "Whether /users requires authentication; this sets the severity"},
+    {"id": "T1", "type": "action", "text": "Use a parameterised query, db.execute(\"SELECT id, email FROM users WHERE name = ?\", (name,)), and keep the test as a regression test", "role": "fix"}
+  ],
+  "edges": [
+    {"from": "N1", "to": "E1", "type": "relates", "label": "receives"},
+    {"from": "E1", "to": "E2", "type": "relates", "label": "flows to"},
+    {"from": "E2", "to": "E3", "type": "relates", "label": "flows to"},
+    {"from": "E1", "to": "I1", "type": "premise"},
+    {"from": "E2", "to": "I1", "type": "premise"},
+    {"from": "E3", "to": "I1", "type": "premise"},
+    {"from": "E4", "to": "I1", "type": "premise"},
+    {"from": "I1", "to": "K1", "type": "concludes"},
+    {"from": "K1", "to": "I2", "type": "premise"},
+    {"from": "R1", "to": "I2", "type": "premise"},
+    {"from": "I2", "to": "C1", "type": "concludes"},
+    {"from": "E5", "to": "C1", "type": "supports"},
+    {"from": "X1", "to": "C1", "type": "attacks"},
+    {"from": "E6", "to": "X1", "type": "attacks"},
+    {"from": "G1", "to": "C1", "type": "relates", "label": "severity depends on"},
+    {"from": "T1", "to": "C1", "type": "relates", "label": "fixes"},
+    {"from": "C1", "to": "Q1", "type": "answers"}
+  ],
+  "sources": [
+    {"id": "S1", "title": "MITRE CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')", "url": "https://cwe.mitre.org/data/definitions/89.html"}
+  ]
+}

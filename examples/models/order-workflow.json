@@ -1,0 +1,14 @@
+{
+  "kind": "petri",
+  "name": "Order process",
+  "places": ["i", "paid_pending", "pack_pending", "paid", "packed", "o"],
+  "transitions": [
+    {"id": "t1", "label": "receive order", "in": {"i": 1}, "out": {"paid_pending": 1, "pack_pending": 1}},
+    {"id": "t2", "label": "take payment", "in": {"paid_pending": 1}, "out": {"paid": 1}},
+    {"id": "t3", "label": "pack goods", "in": {"pack_pending": 1}, "out": {"packed": 1}},
+    {"id": "t4", "label": "ship after payment", "in": {"paid": 1}, "out": {"o": 1}},
+    {"id": "t5", "label": "ship after packing", "in": {"packed": 1}, "out": {"o": 1}}
+  ],
+  "initial": {"i": 1},
+  "final": {"o": 1}
+}

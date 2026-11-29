@@ -1,0 +1,19 @@
+{
+  "kind": "efsm",
+  "name": "Vault level",
+  "initial": "start",
+  "variables": {"keys": 0, "key_taken": false, "artifact": false},
+  "bounds": {"keys": [0, 3]},
+  "goals": ["exit"],
+  "transitions": [
+    {"id": "t1", "from": "start", "to": "hall", "event": "enter"},
+    {"id": "t2", "from": "hall", "to": "hall", "event": "pick_key", "guard": [["key_taken", "==", false]], "effect": [["keys", "+=", 1], ["key_taken", "=", true]]},
+    {"id": "t3", "from": "hall", "to": "armory", "event": "open_armory", "guard": [["keys", ">=", 1]], "effect": [["keys", "-=", 1]]},
+    {"id": "t4", "from": "armory", "to": "hall", "event": "leave_armory"},
+    {"id": "t5", "from": "hall", "to": "vault", "event": "open_vault", "guard": [["keys", ">=", 1]], "effect": [["keys", "-=", 1]]},
+    {"id": "t6", "from": "vault", "to": "vault", "event": "take_artifact", "guard": [["artifact", "==", false]], "effect": [["artifact", "=", true]]},
+    {"id": "t7", "from": "vault", "to": "hall", "event": "leave_vault"},
+    {"id": "t8", "from": "hall", "to": "exit", "event": "exit", "guard": [["artifact", "==", true]]}
+  ],
+  "invariants": [{"id": "inv1", "text": "keys are never negative", "condition": [["keys", ">=", 0]]}]
+}

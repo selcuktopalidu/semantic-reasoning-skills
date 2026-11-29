@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/selcuktopalidu/semantic-reasoning-skills/shared/assets/srg.schema.json",
+  "title": "Semantic Reasoning Graph (SRG) 1.0",
+  "description": "A typed graph of an argument. Structural rules that JSON Schema cannot express (premise edges must enter inference nodes, no support cycles, ...) are checked by scripts/rgraph.py.",
+  "type": "object",
+  "required": ["nodes", "edges"],
+  "properties": {
+    "srg": {"type": "string", "pattern": "^1\\."},
+    "title": {"type": "string"},
+    "domain": {"type": "string"},
+    "question": {"type": "string"},
+    "answer": {"type": "string"},
+    "language": {"type": "string"},
+    "notes": {"type": "string"},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+  },
+  "$defs": {
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"},
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "text"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["question", "fact", "evidence", "definition", "rule", "assumption", "hypothesis",
+                          "claim", "inference", "objection", "conclusion", "gap", "entity", "action", "source"]},
+        "text": {"type": "string", "minLength": 1},
+        "formal": {"type": "string", "description": "formal rendering: propositional, first-order, deontic, temporal, equation"},
+        "truth": {"$ref": "#/$defs/unit", "description": "fuzzy truth degree: how far a vague predicate applies"},
+        "confidence": {"$ref": "#/$defs/unit", "description": "probability that a crisp proposition holds"},
+        "prior": {"$ref": "#/$defs/unit", "description": "prior probability of a hypothesis"},
+        "group": {"type": "string", "description": "hypotheses sharing a group are mutually exclusive and exhaustive"},
+        "method": {"type": "string", "description": "inference method, e.g. deduction.modus_ponens, ampliative.abduction"},
+        "strength": {"$ref": "#/$defs/unit", "description": "reliability of an inference step"},
+        "why": {"type": "string", "description": "why this step (or node) is warranted: why this rule or method applies here"},
+        "status": {"enum": ["given", "derived", "assumed", "contested", "rejected", "unverified", "open"]},
+        "role": {"type": "string", "description": "domain role, e.g. major_premise, asl, illah, differential, finding"},
+        "source": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+        "quote": {"type": "string", "description": "exact text span the node was extracted from"},
+        "linguistic": {"type": "string", "description": "linguistic label, e.g. 'largely true', 'high risk'"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "value": {"$ref": "#/$defs/unit", "description": "computed by rgraph.py evaluate --write"},
+        "posterior": {"$ref": "#/$defs/unit", "description": "computed by rgraph.py evaluate --write"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "type"],
+      "properties": {
+        "from": {"$ref": "#/$defs/id"},
+        "to": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["premise", "concludes", "supports", "attacks", "undercuts", "implies", "contradicts",
+                          "equivalent", "instance_of", "causes", "correlates", "evidence_for", "evidence_against",
+                          "derived_from", "depends_on", "part_of", "precedes", "relates", "answers"]},
+        "weight": {"$ref": "#/$defs/unit"},
+        "sign": {"enum": ["+", "-"]},
+        "lr": {"type": "number", "exclusiveMinimum": 0, "description": "likelihood ratio P(E|H)/P(E|not H)"},
+        "likelihood": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "P(E|H) in group mode"},
+        "label": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "url": {"type": "string"},
+        "date": {"type": "string"},
+        "accessed": {"type": "string"},
+        "reliability": {"oneOf": [{"type": "string"}, {"$ref": "#/$defs/unit"}]},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "semantic-reasoning-skills",
+  "owner": {
+    "name": "Prof. Dr. Selçuk Topal",
+    "url": "https://www.linkedin.com/in/selcuktopal80"
+  },
+  "metadata": {
+    "description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
+    "version": "1.0.0",
+    "homepage": "https://github.com/selcuktopalidu/semantic-reasoning-skills"
+  },
+  "plugins": [
+    {
+      "name": "semantic-reasoning-suite",
+      "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT reasoning.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/semantic-reasoning-graph",
+        "./skills/legal-reasoning",
+        "./skills/medical-reasoning",
+        "./skills/financial-reasoning",
+        "./skills/islamic-finance-reasoning",
+        "./skills/proof-and-problem-solving",
+        "./skills/game-logic-workflow-audit",
+        "./skills/code-audit",
+        "./skills/osint-analysis"
+      ]
+    },
+    {
+      "name": "semantic-reasoning-graph",
+      "description": "Rigorous, explainable reasoning for any question, shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/semantic-reasoning-graph"
+      ]
+    },
+    {
+      "name": "legal-reasoning",
+      "description": "Rigorous legal reasoning for any jurisdiction, shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/legal-reasoning"
+      ]
+    },
+    {
+      "name": "medical-reasoning",
+      "description": "Careful, explainable clinical and biomedical reasoning shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/medical-reasoning"
+      ]
+    },
+    {
+      "name": "financial-reasoning",
+      "description": "Rigorous, explainable financial reasoning shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/financial-reasoning"
+      ]
+    },
+    {
+      "name": "islamic-finance-reasoning",
+      "description": "Explainable Sharia-compliance reasoning for Islamic finance, shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/islamic-finance-reasoning"
+      ]
+    },
+    {
+      "name": "proof-and-problem-solving",
+      "description": "Rigorous mathematical proof and scientific problem solving, shown as a semantic reasoning graph of definitions, hypotheses, lemmas and steps.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/proof-and-problem-solving"
+      ]
+    },
+    {
+      "name": "game-logic-workflow-audit",
+      "description": "Formal audit of game rules, level logic, game economies and business or software workflows, shown as a semantic reasoning graph with reproducible counterexample traces.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/game-logic-workflow-audit"
+      ]
+    },
+    {
+      "name": "code-audit",
+      "description": "Evidence-bound code audit shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/code-audit"
+      ]
+    },
+    {
+      "name": "osint-analysis",
+      "description": "Open-source intelligence (OSINT) analysis and verification, shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/osint-analysis"
+      ]
+    }
+  ]
+}
