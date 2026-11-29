@@ -23,8 +23,13 @@ The skills follow the open [Agent Skills](https://agentskills.io) format, so the
 | [`game-logic-workflow-audit`](skills/game-logic-workflow-audit/SKILL.md) | soft-locks, deadlocks and exploits in games; soundness of workflows | [a level the player can get stuck in](examples/game-logic-workflow-audit.md) | [paper](skills/game-logic-workflow-audit/paper.md) |
 | [`code-audit`](skills/code-audit/SKILL.md) | code and security review with evidence, tests and fixes | [an SQL injection](examples/code-audit.md) | [paper](skills/code-audit/paper.md) |
 | [`osint-analysis`](skills/osint-analysis/SKILL.md) | verifying claims, photos and videos; competing hypotheses; provenance | [a recycled flood photo](examples/osint-analysis.md) | [paper](skills/osint-analysis/paper.md) |
+| [`rwa-smart-contract-audit`](skills/rwa-smart-contract-audit/SKILL.md) | tokenized funds, bonds and other real-world assets: on-chain controls against off-chain rights | [a holder rule that `transferFrom` bypasses](examples/rwa-smart-contract-audit.md) | [paper](skills/rwa-smart-contract-audit/paper.md) |
+| [`stablecoin-audit`](skills/stablecoin-audit/SKILL.md) | reserves, eligible coverage, issuance invariants, peg and run risk | [101 % backed and still short](examples/stablecoin-audit.md) | [paper](skills/stablecoin-audit/paper.md) |
+| [`blockchain-wallet-audit`](skills/blockchain-wallet-audit/SKILL.md) | key generation, storage, what you see is what you sign, multisig and recovery | [a seed from `Math.random`](examples/blockchain-wallet-audit.md) | [paper](skills/blockchain-wallet-audit/paper.md) |
+| [`tokenomics-audit`](skills/tokenomics-audit/SKILL.md) | supply, unlocks, real yield and dilution, incentives, code against documents | [a 40 % yield that is mostly dilution](examples/tokenomics-audit.md) | [paper](skills/tokenomics-audit/paper.md) |
+| [`islamic-smart-contract-audit`](skills/islamic-smart-contract-audit/SKILL.md) | Sharia compliance of smart contracts: riba, gharar and maysir in code, substance over form, governance | [a "mudaraba" vault that pays a fixed 8 %](examples/islamic-smart-contract-audit.md) | [paper](skills/islamic-smart-contract-audit/paper.md) |
 
-Every skill is self-contained: it carries the shared method files (graph specification, formal logic, fuzzy logic, causal reasoning, text-to-graph extraction), its own domain reference and the checker script.
+Every skill is self-contained: it carries the shared method files (graph specification, formal logic, fuzzy logic, causal reasoning, text-to-graph extraction), its own domain reference and the checker script. The five blockchain audits also share a smart-contract security reference, the general code-audit checklists and the model checker; the two Islamic finance skills share one reference on rulings and screening.
 
 ## What an answer looks like
 
@@ -148,6 +153,7 @@ python skills/legal-reasoning/scripts/rgraph.py explain graph.json   # how and w
 python skills/legal-reasoning/scripts/rgraph.py xai graph.json       # attribution, contrast, counterfactuals
 python skills/legal-reasoning/scripts/rgraph.py render graph.json --format mermaid   # or dot, outline, graphml, turtle
 python skills/game-logic-workflow-audit/scripts/model_audit.py level.json --srg audit.json
+python skills/stablecoin-audit/scripts/model_audit.py examples/models/stablecoin-mint.json
 ```
 
 Both scripts need only Python 3.8 or later and no other packages.
@@ -158,7 +164,7 @@ The explanation layer answers the three questions people ask about a conclusion:
 
 ## Papers and citation
 
-Each skill folder contains a paper describing its method, with a worked case computed by the tools in this repository: the [framework paper](skills/semantic-reasoning-graph/paper.md) and the papers on [legal](skills/legal-reasoning/paper.md), [medical](skills/medical-reasoning/paper.md), [financial](skills/financial-reasoning/paper.md), [Islamic finance](skills/islamic-finance-reasoning/paper.md), [proof](skills/proof-and-problem-solving/paper.md), [game and workflow](skills/game-logic-workflow-audit/paper.md), [code audit](skills/code-audit/paper.md) and [OSINT](skills/osint-analysis/paper.md) reasoning. If you use the skills or the graph format in research, please cite the framework paper:
+Each skill folder contains a paper describing its method, with a worked case computed by the tools in this repository: the [framework paper](skills/semantic-reasoning-graph/paper.md) and the papers on [legal](skills/legal-reasoning/paper.md), [medical](skills/medical-reasoning/paper.md), [financial](skills/financial-reasoning/paper.md), [Islamic finance](skills/islamic-finance-reasoning/paper.md), [proof](skills/proof-and-problem-solving/paper.md), [game and workflow](skills/game-logic-workflow-audit/paper.md), [code audit](skills/code-audit/paper.md) and [OSINT](skills/osint-analysis/paper.md) reasoning, and on auditing [tokenized real-world assets](skills/rwa-smart-contract-audit/paper.md), [stablecoins](skills/stablecoin-audit/paper.md), [wallets](skills/blockchain-wallet-audit/paper.md), [tokenomics](skills/tokenomics-audit/paper.md) and [Islamic smart contracts](skills/islamic-smart-contract-audit/paper.md). If you use the skills or the graph format in research, please cite the framework paper:
 
 ```bibtex
 @techreport{topal2026srg,
@@ -176,13 +182,14 @@ GitHub's *Cite this repository* button uses [CITATION.cff](CITATION.cff). The re
 
 ## Limits
 
-The skills support reasoning; they do not replace a lawyer, a physician, a financial adviser, a Sharia board or an investigator. Numbers in a graph are stated judgments that the reader can dispute, not measurements. A model check proves properties of a model, not of the system it was taken from. Every skill tells the assistant never to invent sources, citations or data and to mark what it could not verify.
+The skills support reasoning; they do not replace a lawyer, a physician, a financial adviser, a Sharia board, an investigator or a professional security audit. Numbers in a graph are stated judgments that the reader can dispute, not measurements. A model check proves properties of a model, not of the system it was taken from. Every skill tells the assistant never to invent sources, citations or data and to mark what it could not verify.
 
 ## Repository layout
 
 ```
 skills/<name>/        the skills: SKILL.md, paper.md, references/, scripts/, assets/
-shared/               single source of the shared method files, snippets, rgraph.py and the schema
+shared/               single source of the shared method files, group references (references-<group>/),
+                      snippets, rgraph.py, model_audit.py and the schema
 examples/             worked examples: graphs/*.json, models/*.json and an explained page per skill
 portable/             generated instructions and knowledge files for assistants without skills
 dist/                 generated zip per skill for upload

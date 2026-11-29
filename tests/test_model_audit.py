@@ -1,4 +1,4 @@
-"""Tests for skills/game-logic-workflow-audit/scripts/model_audit.py."""
+"""Tests for shared/scripts/model_audit.py (synced into the game, workflow and blockchain audit skills)."""
 import copy
 import io
 import json
@@ -9,7 +9,6 @@ import unittest
 from contextlib import redirect_stdout
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "skills", "game-logic-workflow-audit", "scripts"))
 sys.path.insert(0, os.path.join(ROOT, "shared", "scripts"))
 import model_audit as ma  # noqa: E402
 import rgraph  # noqa: E402
@@ -46,6 +45,24 @@ class Efsm(unittest.TestCase):
                 t.pop("effect")          # the armory door no longer consumes the key
             if t["id"] == "t7":
                 t["guard"] = [["artifact", "==", True]]   # cannot leave the vault empty-handed
+        F, _ = ma.audit(m)
+        self.assertEqual(F, [])
+
+    def test_stablecoin_fast_mint_breaks_backing(self):
+        m = load("stablecoin-mint.json")
+        F, stats = ma.audit(m)
+        self.assertFalse(stats["truncated"])
+        self.assertEqual(stats["configurations"], 13)
+        inv = {f["where"]: f for f in F if f["kind"] == "invariant"}
+        self.assertEqual(set(inv), {"inv1", "inv2"})
+        self.assertEqual(kinds(F), ["invariant", "invariant"])
+        self.assertEqual(inv["inv1"]["trace"].count("—"), 2)      # deposit_initiated, fast_mint
+        self.assertEqual(inv["inv2"]["trace"].count("—"), 3)      # ... then deposit_reversed
+        self.assertTrue(inv["inv2"]["trace"].endswith("—deposit_reversed→ operating"))
+
+    def test_stablecoin_without_fast_mint_is_clean(self):
+        m = load("stablecoin-mint.json")
+        m["transitions"] = [t for t in m["transitions"] if t["event"] != "fast_mint"]
         F, _ = ma.audit(m)
         self.assertEqual(F, [])
 

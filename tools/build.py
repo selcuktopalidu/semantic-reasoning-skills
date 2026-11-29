@@ -8,11 +8,13 @@ Build the repository from its sources.
 What it does
   1. Syncs shared/ into every skill: the reference files, scripts/rgraph.py, the JSON Schema,
      and the SHARED blocks inside each SKILL.md (between "<!-- BEGIN SHARED: name -->" and
-     "<!-- END SHARED: name -->").
+     "<!-- END SHARED: name -->"); the group references in shared/references-<group>/ go to the
+     members of that group, and scripts/model_audit.py to the skills that use it.
   2. Validates every skill against the Agent Skills specification (name, description, allowed
      fields) and checks that every file a SKILL.md mentions exists.
-  3. Checks every example graph with rgraph.py and renders its Mermaid diagram into the
-     example's Markdown page (and into README.md where marked).
+  3. Checks every example graph with rgraph.py and fills the generated blocks of the example
+     pages, README.md and the papers: mermaid-, outline-, check- and xai-<graph> for a graph,
+     model- and audit-<model> for a model in examples/models/.
   4. Writes portable/<skill>/instructions.md and knowledge.md for assistants that take custom
      instructions and knowledge files instead of Agent Skills.
   5. Writes dist/<skill>.zip for upload to Claude (Customize > Skills) or ChatGPT (Skills).
@@ -41,8 +43,7 @@ DIST = ROOT / "dist"
 REPO_URL = "https://github.com/selcuktopalidu/semantic-reasoning-skills"
 AUTHOR = "Prof. Dr. Selçuk Topal"
 
-sys.path.insert(0, str(SHARED / "scripts"))          # the source of truth for rgraph.py
-sys.path.append(str(SKILLS / "game-logic-workflow-audit" / "scripts"))  # model_audit.py (after shared/)
+sys.path.insert(0, str(SHARED / "scripts"))          # source of truth for rgraph.py and model_audit.py
 import rgraph  # noqa: E402
 import model_audit  # noqa: E402
 
@@ -59,8 +60,21 @@ ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 PLUGIN_ORDER = [
     "semantic-reasoning-graph", "legal-reasoning", "medical-reasoning", "financial-reasoning",
     "islamic-finance-reasoning", "proof-and-problem-solving", "game-logic-workflow-audit",
-    "code-audit", "osint-analysis",
+    "code-audit", "osint-analysis", "rwa-smart-contract-audit", "stablecoin-audit",
+    "blockchain-wallet-audit", "tokenomics-audit", "islamic-smart-contract-audit",
 ]
+
+# Reference files shared by a group of skills live in shared/references-<group>/ and are copied
+# into the references/ folder of every member, like the files in shared/references/.
+BLOCKCHAIN = ["rwa-smart-contract-audit", "stablecoin-audit", "blockchain-wallet-audit",
+              "tokenomics-audit", "islamic-smart-contract-audit"]
+GROUPS = {
+    "code": ["code-audit"] + BLOCKCHAIN,                                   # audit-checklists.md
+    "islamic": ["islamic-finance-reasoning", "islamic-smart-contract-audit"],  # islamic-finance-methods.md
+    "blockchain": BLOCKCHAIN,                                              # smart-contract-security.md
+}
+# skills that ship the explicit-state model checker shared/scripts/model_audit.py
+MODEL_AUDIT_SKILLS = ["game-logic-workflow-audit"] + BLOCKCHAIN
 
 
 class Build:
@@ -130,6 +144,12 @@ class Build:
         for ref in sorted((SHARED / "references").glob("*.md")):
             self.put(skill_dir / "references" / ref.name, ref.read_bytes())
         self.put(skill_dir / "scripts" / "rgraph.py", (SHARED / "scripts" / "rgraph.py").read_bytes())
+        if skill_dir.name in MODEL_AUDIT_SKILLS:
+            self.put(skill_dir / "scripts" / "model_audit.py", (SHARED / "scripts" / "model_audit.py").read_bytes())
+        for group, members in GROUPS.items():
+            if skill_dir.name in members:
+                for ref in sorted((SHARED / ("references-" + group)).glob("*.md")):
+                    self.put(skill_dir / "references" / ref.name, ref.read_bytes())
         self.put(skill_dir / "assets" / "srg.schema.json", (SHARED / "assets" / "srg.schema.json").read_bytes())
         return new_text
 
@@ -219,7 +239,7 @@ class Build:
                     inner = "\n".join(line.replace("# Model audit", "#### Model audit", 1) if line.startswith("# ")
                                       else ("#####" + line[2:] if line.startswith("## ") else line) for line in report)
                 return "%s\n%s\n%s" % (m.group(1), inner, m.group(4))
-            if kind not in ("mermaid", "check", "xai") or gname not in graphs:
+            if kind not in ("mermaid", "outline", "check", "xai") or gname not in graphs:
                 self.fail("%s: unknown generated block %r" % (page.relative_to(ROOT), key))
                 return m.group(0)
             g = graphs[gname]
@@ -229,6 +249,8 @@ class Build:
                 inner = "\n".join(rgraph.xai_sections(g, targets)).strip()
             elif kind == "mermaid":
                 inner = "```mermaid\n%s```" % rgraph.render_mermaid(g, ev)
+            elif kind == "outline":
+                inner = "```text\n%s\n```" % rgraph.render_outline(g, ev).rstrip("\n")
             else:
                 labels = g.grounded_labels()
                 rows = ["| conclusion | supported to degree | grounded status |", "|---|---|---|"]
@@ -262,14 +284,17 @@ class Build:
         parts = ["# Knowledge file for %s\n" % name,
                  "Reference material for the %s instructions, from %s. Each section below is one file of the "
                  "skill.\n" % (name, REPO_URL)]
-        for ref in sorted((skill_dir / "references").glob("*.md")) if (skill_dir / "references").exists() else []:
-            content = self.outputs.get(ref, ref.read_bytes()).decode("utf-8").strip()
-            parts.append("\n---\n\n# File: references/%s\n\n%s\n" % (ref.name, content))
-        shared_refs = {p.name for p in (SHARED / "references").glob("*.md")}
-        present = {p.name for p in (skill_dir / "references").glob("*.md")} if (skill_dir / "references").exists() else set()
-        for missing in sorted(shared_refs - present):
-            content = (SHARED / "references" / missing).read_text(encoding="utf-8").strip()
-            parts.append("\n---\n\n# File: references/%s\n\n%s\n" % (missing, content))
+        refs = {}
+        ref_dir = skill_dir / "references"
+        if ref_dir.exists():
+            for ref in ref_dir.glob("*.md"):
+                refs[ref.name] = ref.read_bytes()
+        for path, data in self.outputs.items():
+            if path.parent == ref_dir and path.suffix == ".md":
+                refs[path.name] = data
+        for fname in sorted(refs):
+            content = refs[fname].decode("utf-8").strip()
+            parts.append("\n---\n\n# File: references/%s\n\n%s\n" % (fname, content))
         self.put(PORTABLE / name / "knowledge.md", "".join(parts))
 
     # -- step 5: zips -----------------------------------------------------------------
@@ -305,7 +330,8 @@ class Build:
         plugins = [{
             "name": "semantic-reasoning-suite",
             "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic "
-                           "finance, proof, game and workflow audit, code audit and OSINT reasoning.",
+                           "finance, proof, game and workflow audit, code audit and OSINT reasoning, and audits of "
+                           "tokenized real-world assets, stablecoins, wallets, tokenomics and Islamic smart contracts.",
             "source": "./",
             "strict": False,
             "skills": ["./skills/%s" % n for n in names],
@@ -317,7 +343,7 @@ class Build:
             "name": "semantic-reasoning-skills",
             "owner": {"name": AUTHOR},
             "metadata": {"description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-                         "version": "1.0.0"},
+                         "version": "1.1.0"},
             "plugins": plugins,
         }
         self.put(ROOT / ".claude-plugin" / "marketplace.json", json.dumps(market, ensure_ascii=False, indent=2) + "\n")

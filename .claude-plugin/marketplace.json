@@ -5,12 +5,12 @@
   },
   "metadata": {
     "description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "semantic-reasoning-suite",
-      "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT reasoning.",
+      "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT reasoning, and audits of tokenized real-world assets, stablecoins, wallets, tokenomics and Islamic smart contracts.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -22,7 +22,12 @@
         "./skills/proof-and-problem-solving",
         "./skills/game-logic-workflow-audit",
         "./skills/code-audit",
-        "./skills/osint-analysis"
+        "./skills/osint-analysis",
+        "./skills/rwa-smart-contract-audit",
+        "./skills/stablecoin-audit",
+        "./skills/blockchain-wallet-audit",
+        "./skills/tokenomics-audit",
+        "./skills/islamic-smart-contract-audit"
       ]
     },
     {
@@ -104,6 +109,51 @@
       "strict": false,
       "skills": [
         "./skills/osint-analysis"
+      ]
+    },
+    {
+      "name": "rwa-smart-contract-audit",
+      "description": "Audit of tokenized real-world assets (funds, Treasury bills, bonds, private credit, real estate, commodities) as a semantic reasoning graph that links on-chain controls to off-chain rights.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rwa-smart-contract-audit"
+      ]
+    },
+    {
+      "name": "stablecoin-audit",
+      "description": "Audit of stablecoins (fiat-backed, commodity-backed, crypto-collateralised, algorithmic and synthetic) as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/stablecoin-audit"
+      ]
+    },
+    {
+      "name": "blockchain-wallet-audit",
+      "description": "Security audit of blockchain wallets (browser-extension, mobile, desktop, hardware, MPC, multisig and smart-contract accounts) as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/blockchain-wallet-audit"
+      ]
+    },
+    {
+      "name": "tokenomics-audit",
+      "description": "Audit of token economics as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/tokenomics-audit"
+      ]
+    },
+    {
+      "name": "islamic-smart-contract-audit",
+      "description": "Sharia-compliance audit of smart contracts and tokenized Islamic finance products (mudaraba and musharaka vaults, murabaha and ijara financing, sukuk, takaful, gold and currency tokens, Islamic DeFi) as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/islamic-smart-contract-audit"
       ]
     }
   ]

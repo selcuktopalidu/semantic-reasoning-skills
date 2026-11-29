@@ -1,0 +1,250 @@
+{
+  "srg": "1.0",
+  "title": "Holder restriction and NAV checks of a tokenized Treasury-bill fund",
+  "domain": "rwa",
+  "question": "Does the HTF fund token enforce its eligible-holder rule and price redemptions safely?",
+  "nodes": [
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "Does HTF enforce its eligible-holder rule and price redemptions safely?"
+    },
+    {
+      "id": "N1",
+      "type": "entity",
+      "text": "HTFToken: ERC-20 fund units with an identity registry",
+      "role": "contract"
+    },
+    {
+      "id": "N2",
+      "type": "entity",
+      "text": "Transfer agent's register of unit holders",
+      "role": "party"
+    },
+    {
+      "id": "E1",
+      "type": "evidence",
+      "text": "HTFToken.sol:41 transfer requires a verified receiver",
+      "quote": "require(registry.isVerified(to), \"receiver not verified\");",
+      "role": "location"
+    },
+    {
+      "id": "E2",
+      "type": "evidence",
+      "text": "HTFToken.sol does not override transferFrom; the inherited ERC20.transferFrom moves balances without consulting the registry",
+      "role": "location"
+    },
+    {
+      "id": "R1",
+      "type": "rule",
+      "text": "A permissioned token's holder restriction must hold on every path that changes balances (ERC-3643 requires a verified receiver for every transfer)",
+      "source": "S1",
+      "role": "control"
+    },
+    {
+      "id": "I1",
+      "type": "inference",
+      "text": "check every balance-changing path",
+      "method": "deduction.case_analysis",
+      "why": "the restriction holds only if it holds on each of the finitely many functions that move balances; E2 shows one on which it does not, so R1 is violated"
+    },
+    {
+      "id": "E3",
+      "type": "evidence",
+      "text": "Foundry test: verified holder A approves B; B calls transferFrom(A, U, 100e18) for an unverified U; the call succeeds and U holds 100 HTF",
+      "role": "test"
+    },
+    {
+      "id": "X1",
+      "type": "objection",
+      "text": "The fund's web app only lets verified investors start a transfer",
+      "truth": 0.3,
+      "role": "mitigation"
+    },
+    {
+      "id": "E4",
+      "type": "evidence",
+      "text": "transferFrom is an external function of a public contract and can be called directly, without the app"
+    },
+    {
+      "id": "C1",
+      "type": "conclusion",
+      "text": "HTF's eligible-holder rule can be bypassed through approve and transferFrom (high severity; confirmed by test)"
+    },
+    {
+      "id": "G1",
+      "type": "gap",
+      "text": "Whether the transfer agent's register or the chain is the legal record of ownership; this decides what an unverified holder actually owns"
+    },
+    {
+      "id": "T1",
+      "type": "action",
+      "text": "Enforce the registry check in _update (OpenZeppelin 5), which every transfer, mint and burn passes through, and keep E3 as a regression test",
+      "role": "fix"
+    },
+    {
+      "id": "E5",
+      "type": "evidence",
+      "text": "HTFToken.sol:88-89 redeem reads the NAV feed and uses the answer without checking updatedAt or that it is positive",
+      "quote": "(, int256 nav, , uint256 updatedAt, ) = navOracle.latestRoundData();\nuint256 usdc = shares * uint256(nav) / 1e20;",
+      "role": "location"
+    },
+    {
+      "id": "R2",
+      "type": "rule",
+      "text": "An oracle answer must be checked for freshness and validity before it prices a payout (OWASP SC03:2026 Price Oracle Manipulation)",
+      "source": "S2",
+      "role": "control"
+    },
+    {
+      "id": "I2",
+      "type": "inference",
+      "text": "apply the rule",
+      "method": "deduction.modus_ponens",
+      "why": "E5 uses an oracle answer to price a payout with no freshness or validity check, which is exactly the case R2 forbids"
+    },
+    {
+      "id": "C2",
+      "type": "conclusion",
+      "text": "Redemptions can be priced at a stale or invalid NAV (medium severity)"
+    },
+    {
+      "id": "X2",
+      "type": "objection",
+      "text": "A Treasury-bill fund's NAV barely moves between daily updates, so a stale price costs holders little",
+      "truth": 0.5,
+      "role": "mitigation"
+    },
+    {
+      "id": "E6",
+      "type": "evidence",
+      "text": "An invalid answer is not a small move: with nav = 0, line 89 pays nothing while redeem still burns the shares"
+    },
+    {
+      "id": "G2",
+      "type": "gap",
+      "text": "The NAV feed's update interval and alarms, and the largest NAV move between two updates"
+    },
+    {
+      "id": "T2",
+      "type": "action",
+      "text": "Require updatedAt within the feed's heartbeat and nav > 0, and pause redemptions while the feed is stale",
+      "role": "fix"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N1",
+      "to": "N2",
+      "type": "relates",
+      "label": "mirrors"
+    },
+    {
+      "from": "E1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "E2",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "R1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "I1",
+      "to": "C1",
+      "type": "concludes"
+    },
+    {
+      "from": "E3",
+      "to": "C1",
+      "type": "supports"
+    },
+    {
+      "from": "X1",
+      "to": "C1",
+      "type": "attacks"
+    },
+    {
+      "from": "E4",
+      "to": "X1",
+      "type": "attacks"
+    },
+    {
+      "from": "G1",
+      "to": "C1",
+      "type": "relates",
+      "label": "consequence depends on"
+    },
+    {
+      "from": "T1",
+      "to": "C1",
+      "type": "relates",
+      "label": "fixes"
+    },
+    {
+      "from": "E5",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "R2",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "I2",
+      "to": "C2",
+      "type": "concludes"
+    },
+    {
+      "from": "X2",
+      "to": "C2",
+      "type": "attacks"
+    },
+    {
+      "from": "E6",
+      "to": "X2",
+      "type": "attacks",
+      "weight": 0.8
+    },
+    {
+      "from": "G2",
+      "to": "C2",
+      "type": "relates",
+      "label": "severity depends on"
+    },
+    {
+      "from": "T2",
+      "to": "C2",
+      "type": "relates",
+      "label": "fixes"
+    },
+    {
+      "from": "C1",
+      "to": "Q1",
+      "type": "answers"
+    },
+    {
+      "from": "C2",
+      "to": "Q1",
+      "type": "answers"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "ERC-3643: T-REX - Token for Regulated EXchanges",
+      "url": "https://eips.ethereum.org/EIPS/eip-3643"
+    },
+    {
+      "id": "S2",
+      "title": "OWASP Smart Contract Top 10:2026",
+      "url": "https://scs.owasp.org/sctop10/"
+    }
+  ]
+}

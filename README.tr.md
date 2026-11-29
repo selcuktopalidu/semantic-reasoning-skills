@@ -23,6 +23,11 @@ Her yanıt üç bölümden oluşur:
 | `game-logic-workflow-audit` | oyun mantığı ve iş akışı denetimi (model denetleyiciyle) |
 | `code-audit` | kod denetimi: sözleşmeler, kirli veri yolları, kanıta dayalı bulgular |
 | `osint-analysis` | açık kaynak istihbaratı: kaynak derecelendirme, rakip hipotezler, doğrulama |
+| `rwa-smart-contract-audit` | tokenize gerçek dünya varlıkları (fon, tahvil, hazine bonosu): zincir üstü kontrollerle zincir dışı hakların bağı |
+| `stablecoin-audit` | stablecoin denetimi: rezerv ve uygun rezerv oranı, ihraç değişmezleri (model denetimiyle), çıpa ve kaçış riski |
+| `blockchain-wallet-audit` | cüzdan denetimi: anahtar üretimi, saklama, "ne görüyorsan onu imzala", çoklu imza ve kurtarma |
+| `tokenomics-audit` | tokenomik denetimi: arz hesabı, kilit açılımları, gerçek getiri ve sulandırma, teşvikler, kod ile belgelerin uyumu |
+| `islamic-smart-contract-audit` | İslami akıllı sözleşme denetimi: kodda riba, garar ve meysir, şekil değil öz, yükseltme yönetişimi |
 
 ## Kurulum
 
@@ -44,4 +49,4 @@ Her skill klasöründe yöntemi anlatan bir makale (`paper.md`) bulunur. Araşt�
 
 **Prof. Dr. Selçuk Topal** · Matematik Bölümü · İzmir Demokrasi Üniversitesi — [LinkedIn](https://www.linkedin.com/in/selcuktopal80) · [ORCID](https://orcid.org/0000-0001-7074-2569)
 
-MIT lisansı ile yayımlanmıştır. Skill'ler hukukçu, hekim, mali danışman, şer'î kurul ya da araştırmacının yerini tutmaz.
+MIT lisansı ile yayımlanmıştır. Skill'ler hukukçu, hekim, mali danışman, şer'î kurul, araştırmacı ya da profesyonel güvenlik denetiminin yerini tutmaz.

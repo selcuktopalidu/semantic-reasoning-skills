@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-model_audit.py - exhaustive checks for game logic and workflows.
+model_audit.py - exhaustive checks for game logic, workflows and on-chain processes.
 
-Two kinds of model (JSON, formats in references/model-checking.md):
+Two kinds of model (JSON; the formats are in the skill's references/model-checking.md or
+references/smart-contract-security.md):
 
   efsm   extended finite-state machine: control states, variables, guarded transitions
          with effects, goals, legitimate end states, invariants and variable bounds

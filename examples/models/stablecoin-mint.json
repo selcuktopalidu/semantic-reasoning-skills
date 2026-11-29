@@ -1,0 +1,33 @@
+{
+  "kind": "efsm",
+  "name": "USDX mint and redeem",
+  "initial": "operating",
+  "variables": {"supply": 0, "reserves": 0, "in_transit": 0, "backing": 0},
+  "bounds": {"supply": [0, 2], "reserves": [0, 2], "in_transit": [0, 1], "backing": [0, 2]},
+  "transitions": [
+    {"id": "t1", "from": "operating", "to": "operating", "event": "deposit_initiated",
+     "guard": [["in_transit", "==", 0], ["backing", "<", 2]],
+     "effect": [["in_transit", "+=", 1], ["backing", "+=", 1]]},
+    {"id": "t2", "from": "operating", "to": "operating", "event": "deposit_settled",
+     "guard": [["in_transit", ">=", 1]],
+     "effect": [["in_transit", "-=", 1], ["reserves", "+=", 1]]},
+    {"id": "t3", "from": "operating", "to": "operating", "event": "deposit_reversed",
+     "guard": [["in_transit", ">=", 1]],
+     "effect": [["in_transit", "-=", 1], ["backing", "-=", 1]]},
+    {"id": "t4", "from": "operating", "to": "operating", "event": "mint",
+     "guard": [["supply", "<", {"var": "reserves"}]],
+     "effect": [["supply", "+=", 1]]},
+    {"id": "t5", "from": "operating", "to": "operating", "event": "fast_mint",
+     "guard": [["in_transit", ">=", 1], ["supply", "<", {"var": "backing"}]],
+     "effect": [["supply", "+=", 1]]},
+    {"id": "t6", "from": "operating", "to": "operating", "event": "redeem",
+     "guard": [["supply", ">=", 1], ["reserves", ">=", 1]],
+     "effect": [["supply", "-=", 1], ["reserves", "-=", 1], ["backing", "-=", 1]]}
+  ],
+  "invariants": [
+    {"id": "inv1", "text": "supply never exceeds settled reserves (issue only on receipt of funds)",
+     "condition": [["supply", "<=", {"var": "reserves"}]]},
+    {"id": "inv2", "text": "supply never exceeds reserves plus deposits in transit (the issuer's own claim)",
+     "condition": [["supply", "<=", {"var": "backing"}]]}
+  ]
+}
