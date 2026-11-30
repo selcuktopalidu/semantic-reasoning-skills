@@ -1,15 +1,21 @@
 name: Release
 
-# Pushing a tag such as v1.2.0 publishes a GitHub release with the skill zips from dist/.
-# The title and notes come from .github/release-notes/<tag>.md (first line is the title).
-# A published release is what Zenodo archives when the repository is enabled there.
+# Publishing a release on GitHub (or pushing a tag such as v1.2.0) attaches the skill zips
+# from dist/ to it. A pushed tag with no release yet gets one, titled and described by
+# .github/release-notes/<tag>.md (first line is the title). Zenodo archives published
+# releases once the repository is switched on in its GitHub settings.
 
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 jobs:
   release:
@@ -21,16 +27,20 @@ jobs:
           python-version: "3.12"
       - name: Generated files are up to date
         run: python tools/build.py --check
-      - name: Publish the release
+      - name: Publish the release, or attach the zips to it
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          notes=".github/release-notes/${TAG}.md"
-          if [ -f "$notes" ]; then
-            title="$(head -n 1 "$notes" | sed 's/^# *//')"
-            tail -n +2 "$notes" > release-notes.md
-            gh release create "$TAG" dist/*.zip --verify-tag --title "$title" --notes-file release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
           else
-            gh release create "$TAG" dist/*.zip --verify-tag --generate-notes
+            notes=".github/release-notes/${TAG}.md"
+            if [ -f "$notes" ]; then
+              title="$(head -n 1 "$notes" | sed 's/^# *//')"
+              tail -n +2 "$notes" > release-notes.md
+              gh release create "$TAG" dist/*.zip --verify-tag --title "$title" --notes-file release-notes.md
+            else
+              gh release create "$TAG" dist/*.zip --verify-tag --generate-notes
+            fi
           fi
