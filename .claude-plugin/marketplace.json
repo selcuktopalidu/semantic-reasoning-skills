@@ -5,12 +5,12 @@
   },
   "metadata": {
     "description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "semantic-reasoning-suite",
-      "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT reasoning, and audits of tokenized real-world assets, stablecoins, wallets, tokenomics and Islamic smart contracts.",
+      "description": "All semantic reasoning skills: the core method plus legal, public-law, administrative-law, medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT reasoning; audits of tokenized real-world assets, stablecoins, wallets, tokenomics and Islamic smart contracts; and management skills for hospitals, universities, start-ups and bank personnel, SWOT and persona analysis, and selecting educational AI agents.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -27,7 +27,16 @@
         "./skills/stablecoin-audit",
         "./skills/blockchain-wallet-audit",
         "./skills/tokenomics-audit",
-        "./skills/islamic-smart-contract-audit"
+        "./skills/islamic-smart-contract-audit",
+        "./skills/public-law-reasoning",
+        "./skills/administrative-law-reasoning",
+        "./skills/hospital-management",
+        "./skills/university-management",
+        "./skills/startup-management",
+        "./skills/bank-personnel-management",
+        "./skills/swot-analysis",
+        "./skills/persona-analysis",
+        "./skills/educational-ai-agent-selection"
       ]
     },
     {
@@ -154,6 +163,87 @@
       "strict": false,
       "skills": [
         "./skills/islamic-smart-contract-audit"
+      ]
+    },
+    {
+      "name": "public-law-reasoning",
+      "description": "Constitutional and human-rights reasoning shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/public-law-reasoning"
+      ]
+    },
+    {
+      "name": "administrative-law-reasoning",
+      "description": "Review of administrative acts and actions shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/administrative-law-reasoning"
+      ]
+    },
+    {
+      "name": "hospital-management",
+      "description": "Evidence-based hospital management decisions shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/hospital-management"
+      ]
+    },
+    {
+      "name": "university-management",
+      "description": "Evidence-based university management decisions shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/university-management"
+      ]
+    },
+    {
+      "name": "startup-management",
+      "description": "Evidence-based startup decisions shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/startup-management"
+      ]
+    },
+    {
+      "name": "bank-personnel-management",
+      "description": "Evidence-based management of people in banks shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/bank-personnel-management"
+      ]
+    },
+    {
+      "name": "swot-analysis",
+      "description": "Evidence-based SWOT analysis shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/swot-analysis"
+      ]
+    },
+    {
+      "name": "persona-analysis",
+      "description": "Evidence-based persona analysis shown as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/persona-analysis"
+      ]
+    },
+    {
+      "name": "educational-ai-agent-selection",
+      "description": "Evidence-based selection of educational AI agents (tutors, teacher assistants, activity and game recommenders, graders, chatbots) as a semantic reasoning graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/educational-ai-agent-selection"
       ]
     }
   ]

@@ -62,16 +62,24 @@ PLUGIN_ORDER = [
     "islamic-finance-reasoning", "proof-and-problem-solving", "game-logic-workflow-audit",
     "code-audit", "osint-analysis", "rwa-smart-contract-audit", "stablecoin-audit",
     "blockchain-wallet-audit", "tokenomics-audit", "islamic-smart-contract-audit",
+    "public-law-reasoning", "administrative-law-reasoning", "hospital-management",
+    "university-management", "startup-management", "bank-personnel-management",
+    "swot-analysis", "persona-analysis", "educational-ai-agent-selection",
 ]
 
 # Reference files shared by a group of skills live in shared/references-<group>/ and are copied
 # into the references/ folder of every member, like the files in shared/references/.
 BLOCKCHAIN = ["rwa-smart-contract-audit", "stablecoin-audit", "blockchain-wallet-audit",
               "tokenomics-audit", "islamic-smart-contract-audit"]
+MANAGEMENT = ["hospital-management", "university-management", "startup-management",
+              "bank-personnel-management", "swot-analysis", "persona-analysis",
+              "educational-ai-agent-selection"]
 GROUPS = {
     "code": ["code-audit"] + BLOCKCHAIN,                                   # audit-checklists.md
     "islamic": ["islamic-finance-reasoning", "islamic-smart-contract-audit"],  # islamic-finance-methods.md
     "blockchain": BLOCKCHAIN,                                              # smart-contract-security.md
+    "law": ["legal-reasoning", "public-law-reasoning", "administrative-law-reasoning"],  # legal-methods.md
+    "management": MANAGEMENT,                                              # management-methods.md
 }
 # skills that ship the explicit-state model checker shared/scripts/model_audit.py
 MODEL_AUDIT_SKILLS = ["game-logic-workflow-audit"] + BLOCKCHAIN
@@ -329,9 +337,11 @@ class Build:
         names = [n for n in PLUGIN_ORDER if n in metas] + sorted(set(metas) - set(PLUGIN_ORDER))
         plugins = [{
             "name": "semantic-reasoning-suite",
-            "description": "All semantic reasoning skills: the core method plus legal, medical, financial, Islamic "
-                           "finance, proof, game and workflow audit, code audit and OSINT reasoning, and audits of "
-                           "tokenized real-world assets, stablecoins, wallets, tokenomics and Islamic smart contracts.",
+            "description": "All semantic reasoning skills: the core method plus legal, public-law, administrative-law, "
+                           "medical, financial, Islamic finance, proof, game and workflow audit, code audit and OSINT "
+                           "reasoning; audits of tokenized real-world assets, stablecoins, wallets, tokenomics and "
+                           "Islamic smart contracts; and management skills for hospitals, universities, start-ups and "
+                           "bank personnel, SWOT and persona analysis, and selecting educational AI agents.",
             "source": "./",
             "strict": False,
             "skills": ["./skills/%s" % n for n in names],
@@ -343,7 +353,7 @@ class Build:
             "name": "semantic-reasoning-skills",
             "owner": {"name": AUTHOR},
             "metadata": {"description": "Agent Skills for rigorous, explainable reasoning shown as semantic graphs",
-                         "version": "1.1.0"},
+                         "version": "1.2.0"},
             "plugins": plugins,
         }
         self.put(ROOT / ".claude-plugin" / "marketplace.json", json.dumps(market, ensure_ascii=False, indent=2) + "\n")

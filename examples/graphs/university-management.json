@@ -1,0 +1,272 @@
+{
+  "srg": "1.0",
+  "title": "A cash bonus per Q1 article",
+  "domain": "university-management",
+  "question": "Should a faculty pay a cash bonus for each article in a first-quartile journal to raise research quality?",
+  "nodes": [
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "Should the faculty pay a cash bonus per Q1 article to raise research quality?"
+    },
+    {
+      "id": "F1",
+      "type": "fact",
+      "text": "Proposal (hypothetical): a cash bonus for each article in a first-quartile journal, paid per article and per author",
+      "role": "option"
+    },
+    {
+      "id": "D1",
+      "type": "definition",
+      "text": "Research quality, the faculty's stated aim, means field-normalised impact and expert judgement of contributions, not counts of articles or journal quartiles",
+      "role": "objective"
+    },
+    {
+      "id": "R1",
+      "type": "rule",
+      "text": "DORA and the Leiden Manifesto: do not use journal-based metrics as a surrogate for the quality of articles or researchers; indicators should support expert judgement",
+      "source": "S3",
+      "role": "principle"
+    },
+    {
+      "id": "I1",
+      "type": "inference",
+      "text": "aim and instrument",
+      "method": "deduction.subsumption",
+      "why": "the bonus pays for a journal quartile, the surrogate that D1 and R1 reject as a measure of quality"
+    },
+    {
+      "id": "K1",
+      "type": "claim",
+      "text": "The bonus rewards a surrogate of quality, not quality",
+      "role": "mechanism"
+    },
+    {
+      "id": "R2",
+      "type": "rule",
+      "text": "When an indicator becomes a target it invites gaming and loses information (Goodhart, Campbell)",
+      "role": "mechanism"
+    },
+    {
+      "id": "E1",
+      "type": "evidence",
+      "text": "After Australia tied funding to publication counts, its share of indexed publications rose by about a quarter (Butler 2003)",
+      "source": "S1",
+      "confidence": 0.9,
+      "role": "evidence"
+    },
+    {
+      "id": "E2",
+      "type": "evidence",
+      "text": "Australia's relative citation impact fell over the same period (Butler 2003)",
+      "source": "S1",
+      "confidence": 0.8,
+      "role": "evidence"
+    },
+    {
+      "id": "E3",
+      "type": "evidence",
+      "text": "A re-analysis disputes that impact fell (van den Besselaar, Heyman & Sandström 2017)",
+      "source": "S2",
+      "confidence": 0.8,
+      "role": "evidence"
+    },
+    {
+      "id": "I2",
+      "type": "inference",
+      "text": "effect on counts",
+      "method": "causal.mechanism",
+      "strength": 0.8,
+      "why": "paying per article raises the return on each article, and E1 shows counts responding to such incentives"
+    },
+    {
+      "id": "K2",
+      "type": "claim",
+      "text": "The bonus would likely raise the number of Q1 articles",
+      "role": "mechanism"
+    },
+    {
+      "id": "I3",
+      "type": "inference",
+      "text": "effect on quality",
+      "method": "defeasible.default",
+      "strength": 0.7,
+      "why": "R2 predicts gaming (splitting results, targeting quartiles, longer author lists), and E2 suggests quality need not follow counts, though E3 contests it"
+    },
+    {
+      "id": "K3",
+      "type": "claim",
+      "text": "Its effect on quality is uncertain and it invites gaming",
+      "role": "gaming_path"
+    },
+    {
+      "id": "I4",
+      "type": "inference",
+      "text": "reject: wrong target",
+      "method": "defeasible.default",
+      "strength": 0.9,
+      "why": "an instrument that rewards a rejected surrogate cannot be relied on to serve the stated aim"
+    },
+    {
+      "id": "I5",
+      "type": "inference",
+      "text": "reject: gaming risk",
+      "method": "defeasible.default",
+      "strength": 0.9,
+      "why": "an uncertain benefit bought with a known gaming risk is a poor trade when better instruments exist"
+    },
+    {
+      "id": "C1",
+      "type": "conclusion",
+      "text": "Do not adopt the per-article bonus; fund research time, support staff and equipment, and assess research by expert review supported by field-normalised indicators"
+    },
+    {
+      "id": "X1",
+      "type": "objection",
+      "text": "Incentives work: publication counts rise quickly under such schemes",
+      "role": "stakeholder"
+    },
+    {
+      "id": "G1",
+      "type": "gap",
+      "text": "The faculty's own baseline: Q1 output and field-normalised impact by department over five years",
+      "role": "baseline"
+    },
+    {
+      "id": "T1",
+      "type": "action",
+      "text": "If an incentive is wanted, pilot a quality-based scheme in volunteer departments with a comparison group and evaluate it by difference-in-differences",
+      "role": "evaluation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "F1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "D1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "R1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "I1",
+      "to": "K1",
+      "type": "concludes"
+    },
+    {
+      "from": "F1",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "E1",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "I2",
+      "to": "K2",
+      "type": "concludes"
+    },
+    {
+      "from": "F1",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "R2",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "E2",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "I3",
+      "to": "K3",
+      "type": "concludes"
+    },
+    {
+      "from": "E3",
+      "to": "E2",
+      "type": "attacks",
+      "weight": 0.5
+    },
+    {
+      "from": "K1",
+      "to": "I4",
+      "type": "premise"
+    },
+    {
+      "from": "I4",
+      "to": "C1",
+      "type": "concludes"
+    },
+    {
+      "from": "K3",
+      "to": "I5",
+      "type": "premise"
+    },
+    {
+      "from": "I5",
+      "to": "C1",
+      "type": "concludes"
+    },
+    {
+      "from": "K2",
+      "to": "X1",
+      "type": "supports"
+    },
+    {
+      "from": "X1",
+      "to": "C1",
+      "type": "attacks"
+    },
+    {
+      "from": "D1",
+      "to": "X1",
+      "type": "attacks",
+      "weight": 0.8
+    },
+    {
+      "from": "G1",
+      "to": "C1",
+      "type": "relates",
+      "label": "would sharpen"
+    },
+    {
+      "from": "T1",
+      "to": "C1",
+      "type": "relates",
+      "label": "alternative"
+    },
+    {
+      "from": "C1",
+      "to": "Q1",
+      "type": "answers"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Butler, L. (2003). Explaining Australia's increased share of ISI publications. Research Policy, 32(1), 143-155"
+    },
+    {
+      "id": "S2",
+      "title": "van den Besselaar, P., Heyman, U., & Sandström, U. (2017). Perverse effects of output-based research funding? Butler's Australian case revisited. Journal of Informetrics, 11(3), 905-918"
+    },
+    {
+      "id": "S3",
+      "title": "San Francisco Declaration on Research Assessment (2013); Hicks et al. (2015), The Leiden Manifesto for research metrics, Nature 520, 429-431"
+    }
+  ]
+}

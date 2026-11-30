@@ -1,0 +1,217 @@
+{
+  "srg": "1.0",
+  "title": "Bed waits on a medical ward",
+  "domain": "hospital-management",
+  "question": "Emergency patients wait too long for a bed on Ward 7. Should the hospital add four beds or shorten stays by half a day?",
+  "nodes": [
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "Add four beds, or shorten stays by half a day?"
+    },
+    {
+      "id": "F1",
+      "type": "fact",
+      "text": "Ward 7 (hypothetical): 40 beds, 8 emergency admissions a day, mean length of stay 4.5 days (12 months to Oct 2026)",
+      "role": "demand"
+    },
+    {
+      "id": "A1",
+      "type": "assumption",
+      "text": "M/M/c model: Poisson arrivals, exponential stays, beds as servers, no transfers out",
+      "status": "assumed",
+      "role": "capacity"
+    },
+    {
+      "id": "I1",
+      "type": "inference",
+      "text": "current waits",
+      "method": "deduction.computation",
+      "formal": "a = 8 × 4.5 = 36; occupancy = 36 / 40 = 90%; Erlang C P(wait) = 0.41; mean wait 11.1 h (27 h for those who wait)",
+      "why": "Little's law gives the offered load and Erlang C the probability and length of waits for a bed"
+    },
+    {
+      "id": "K1",
+      "type": "claim",
+      "text": "At 90% occupancy, 41% of emergency patients wait for a bed, 27 hours on average among those who wait",
+      "role": "capacity"
+    },
+    {
+      "id": "E1",
+      "type": "evidence",
+      "text": "Bed-crisis risk rises sharply once average occupancy exceeds about 85% (Bagust, Place & Posnett 1999)",
+      "source": "S1",
+      "confidence": 0.9
+    },
+    {
+      "id": "F2",
+      "type": "fact",
+      "text": "Option A: four more beds, needing about five more nursing posts and capital",
+      "role": "option"
+    },
+    {
+      "id": "F3",
+      "type": "fact",
+      "text": "Option B: mean stay of 4.0 days by discharging before noon and at weekends, with clinical criteria unchanged",
+      "role": "option"
+    },
+    {
+      "id": "I2",
+      "type": "inference",
+      "text": "compare options",
+      "method": "deduction.computation",
+      "formal": "A: c = 44, occupancy 82%, P(wait) 0.14, mean wait 1.9 h; B: a = 32, occupancy 80%, P(wait) 0.12, mean wait 1.5 h",
+      "why": "the same model, with one more input changed per option, shows what each lever does to waits"
+    },
+    {
+      "id": "K2",
+      "type": "claim",
+      "text": "Option B cuts waits about as much as option A (mean wait 1.5 h against 1.9 h)",
+      "role": "option"
+    },
+    {
+      "id": "R1",
+      "type": "rule",
+      "text": "When options have similar effects, try the cheaper and reversible one first, and pair it with a measure of harm",
+      "role": "counter_metric"
+    },
+    {
+      "id": "I3",
+      "type": "inference",
+      "text": "choose",
+      "method": "defeasible.default",
+      "strength": 0.9,
+      "why": "B matches A's effect without capital or new posts and can be reversed; R1 then favours B, provided harm is watched"
+    },
+    {
+      "id": "C1",
+      "type": "conclusion",
+      "text": "Try option B first, with 30-day readmissions as a counter-measure; add beds only if B fails to cut waits"
+    },
+    {
+      "id": "X1",
+      "type": "objection",
+      "text": "Shorter stays may send patients home too early and raise readmissions",
+      "truth": 0.4,
+      "role": "safety"
+    },
+    {
+      "id": "E2",
+      "type": "evidence",
+      "text": "Option B moves discharge times and weekend discharges, not clinical criteria; readmissions are tracked weekly with a stop rule",
+      "confidence": 0.9
+    },
+    {
+      "id": "G1",
+      "type": "gap",
+      "text": "Hourly arrival profile and the real length-of-stay distribution, to check the M/M/c model by simulation"
+    },
+    {
+      "id": "T1",
+      "type": "action",
+      "text": "Run option B for 12 weeks; track bed waits, occupancy and 30-day readmissions weekly as an interrupted time series",
+      "role": "owner"
+    }
+  ],
+  "edges": [
+    {
+      "from": "F1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "A1",
+      "to": "I1",
+      "type": "premise"
+    },
+    {
+      "from": "I1",
+      "to": "K1",
+      "type": "concludes"
+    },
+    {
+      "from": "E1",
+      "to": "K1",
+      "type": "supports"
+    },
+    {
+      "from": "F1",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "F2",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "F3",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "A1",
+      "to": "I2",
+      "type": "premise"
+    },
+    {
+      "from": "I2",
+      "to": "K2",
+      "type": "concludes"
+    },
+    {
+      "from": "K1",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "K2",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "R1",
+      "to": "I3",
+      "type": "premise"
+    },
+    {
+      "from": "I3",
+      "to": "C1",
+      "type": "concludes"
+    },
+    {
+      "from": "X1",
+      "to": "C1",
+      "type": "attacks"
+    },
+    {
+      "from": "E2",
+      "to": "X1",
+      "type": "attacks",
+      "weight": 0.7
+    },
+    {
+      "from": "G1",
+      "to": "A1",
+      "type": "relates",
+      "label": "would test"
+    },
+    {
+      "from": "T1",
+      "to": "C1",
+      "type": "relates",
+      "label": "implements"
+    },
+    {
+      "from": "C1",
+      "to": "Q1",
+      "type": "answers"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Bagust, A., Place, M., & Posnett, J. W. (1999). Dynamics of bed use in accommodating emergency admissions. BMJ, 319, 155-158"
+    }
+  ]
+}

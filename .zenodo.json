@@ -1,8 +1,8 @@
 {
   "title": "Semantic Reasoning Skills: explicit, checkable and explainable reasoning skills for language-model assistants",
-  "description": "Open-source Agent Skills for rigorous, explainable reasoning by language-model assistants in general, legal, medical, financial, Islamic finance, mathematical, game and workflow, code audit and open-source intelligence tasks, and for auditing tokenized real-world assets, stablecoins, blockchain wallets, tokenomics and Islamic smart contracts, with a semantic reasoning graph format, dependency-free tools to check, evaluate, explain and render graphs, an explicit-state model checker for games, workflows and on-chain processes, worked examples and a technical paper for each skill.",
+  "description": "Open-source Agent Skills for rigorous, explainable reasoning by language-model assistants in general, legal, public-law, administrative-law, medical, financial, Islamic finance, mathematical, game and workflow, code audit and open-source intelligence tasks; for auditing tokenized real-world assets, stablecoins, blockchain wallets, tokenomics and Islamic smart contracts; and for management decisions in hospitals, universities, start-ups and bank personnel, SWOT and persona analysis, and the selection of educational AI agents. The release includes a semantic reasoning graph format, dependency-free tools to check, evaluate, explain and render graphs, an explicit-state model checker for games, workflows and on-chain processes, worked examples and a technical paper for each skill.",
   "upload_type": "software",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "creators": [
     {
@@ -27,6 +27,12 @@
     "smart contracts",
     "stablecoins",
     "tokenization",
-    "blockchain"
+    "blockchain",
+    "public law",
+    "administrative law",
+    "management",
+    "SWOT analysis",
+    "personas",
+    "educational technology"
   ]
 }

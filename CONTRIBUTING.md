@@ -5,7 +5,7 @@ Improvements are welcome: sharper domain checklists, better examples, new skills
 ## Where to edit
 
 - `shared/references/`, `shared/snippets/`, `shared/scripts/rgraph.py`, `shared/scripts/model_audit.py`, `shared/assets/srg.schema.json` — the single source of everything the skills share. Never edit the copies inside `skills/<name>/`; the build overwrites them.
-- `shared/references-<group>/` — reference files shared by a group of skills (`code`, `islamic`, `blockchain`); the groups and the skills that ship `model_audit.py` are listed at the top of `tools/build.py`.
+- `shared/references-<group>/` — reference files shared by a group of skills (`code`, `islamic`, `blockchain`, `law`, `management`); the groups and the skills that ship `model_audit.py` are listed at the top of `tools/build.py`.
 - `skills/<name>/SKILL.md`, its own `references/` file, `paper.md`, and any skill-specific script. A new skill also goes into `PLUGIN_ORDER` in `tools/build.py`.
 - `examples/graphs/*.json`, `examples/models/*.json` and the prose of `examples/*.md` (blocks between `BEGIN GENERATED` and `END GENERATED` markers are rendered by the build: `mermaid-`, `outline-`, `check-` and `xai-<graph>`, and `model-` and `audit-<model>`).
 

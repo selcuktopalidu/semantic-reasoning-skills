@@ -28,6 +28,15 @@ Her yanıt üç bölümden oluşur:
 | `blockchain-wallet-audit` | cüzdan denetimi: anahtar üretimi, saklama, "ne görüyorsan onu imzala", çoklu imza ve kurtarma |
 | `tokenomics-audit` | tokenomik denetimi: arz hesabı, kilit açılımları, gerçek getiri ve sulandırma, teşvikler, kod ile belgelerin uyumu |
 | `islamic-smart-contract-audit` | İslami akıllı sözleşme denetimi: kodda riba, garar ve meysir, şekil değil öz, yükseltme yönetişimi |
+| `public-law-reasoning` | kamu hukuku: temel hakların sınırlanması, ölçülülük (elverişlilik, gereklilik, orantılılık), Alexy'nin ağırlık formülü, olağanüstü haller |
+| `administrative-law-reasoning` | idare hukuku: idari işlemin beş unsuru (yetki, şekil, sebep, konu, maksat), takdir yetkisi, iptal ve tam yargı davaları, yürütmenin durdurulması, dava açma süresinin hesabı |
+| `hospital-management` | hastane yönetimi: kuyruk olarak yatak ve hasta akışı (Little yasası, Erlang C), personel, kalite ve hasta güvenliği, değişikliklerin kesintili zaman serisiyle değerlendirilmesi |
+| `university-management` | üniversite yönetimi: göstergeler ve teşvikler, araştırma değerlendirmesi (DORA, Leiden), öğretim kalitesi, yönetişim ve Goodhart etkisi |
+| `startup-management` | startup yönetimi: nakit pisti, segment bazında birim ekonomisi, kohortlar, deneyler, pivot ya da devam kararı |
+| `bank-personnel-management` | banka personel yönetimi: satış primleri ve davranış riski, ücretlendirme kuralları (EBA), iş gücü planlaması, adalet testleri, personel kontrolleri |
+| `swot-analysis` | kanıta dayalı SWOT analizi: iç/dış sınıflandırma testi, TOWS stratejileri, duyarlılık analizli ağırlıklı seçim |
+| `persona-analysis` | persona analizi: görüşmeler ve bulanık kümeleme (fuzzy c-means) ile kanıta bağlı personalar, persona büyüklüğü ve kapsama oranı |
+| `educational-ai-agent-selection` | eğitimde yapay zekâ ajanı seçimi: kalıcı öğrenme tanımı, KVKK ve AB Yapay Zekâ Yasası kapıları, yayımlanmış deneylerden analoji, ölçütler ve randomize pilot |
 
 ## Kurulum
 
@@ -49,4 +58,4 @@ Her skill klasöründe yöntemi anlatan bir makale (`paper.md`) bulunur. Araşt�
 
 **Prof. Dr. Selçuk Topal** · Matematik Bölümü · İzmir Demokrasi Üniversitesi — [LinkedIn](https://www.linkedin.com/in/selcuktopal80) · [ORCID](https://orcid.org/0000-0001-7074-2569)
 
-MIT lisansı ile yayımlanmıştır. Skill'ler hukukçu, hekim, mali danışman, şer'î kurul, araştırmacı ya da profesyonel güvenlik denetiminin yerini tutmaz.
+MIT lisansı ile yayımlanmıştır. Skill'ler hukukçu, hekim, mali danışman, şer'î kurul, araştırmacı ya da profesyonel güvenlik denetiminin yerini tutmaz; yönetim kararlarında da sorumluluk karar vericide kalır.
